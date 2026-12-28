@@ -1,0 +1,11 @@
+[package]
+name        = "ureq-unix"
+description = "HTTP over a Unix socket for ureq 3: a Connector, a Transport and the http+unix:// URL form"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+
+[dependencies]
+# the pin is the workspace's: the Connector and Transport traits are unversioned
+ureq = { workspace = true }

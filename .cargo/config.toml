@@ -1,0 +1,8 @@
+[build]
+rustflags = ["-D", "warnings"]
+# tmp/ always exists (tmp/.gitkeep) and the sandbox can write it, so a first build never has to create a top-level dir
+target-dir = "tmp/target"
+
+[env]
+# xcrun caches its lookups in a file outside the sandbox's rules; point it into tmp/ so sandboxed builds stop warning and re-running xcodebuild uncached
+xcrun_db = { value = "tmp/xcrun_db", relative = true }

@@ -1,0 +1,38 @@
+name: ci
+
+# Started by hand only: Actions tab, "Run workflow".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.99.0
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            tmp/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-
+      - name: Make tmp
+        run: mkdir -p tmp
+      # the shared crates are pinned by a local file:// URL; on a runner it resolves to the public repo
+      - name: Resolve the fx-microprotocol pin
+        run: git config --global url."https://github.com/fjcp-au/".insteadOf "file:///Users/felix/Development/fx-agents/"
+      # a runner has no sandbox, so one job runs both suites; every test's result shows as it ends
+      - name: Inside tests
+        run: cargo nextest run --workspace --profile inside --features microloop/unix-endpoint --status-level all --final-status-level fail
+      - name: Outside tests
+        run: cargo nextest run --workspace --profile outside --features microloop/unix-endpoint --status-level all --final-status-level fail

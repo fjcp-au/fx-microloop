@@ -1,0 +1,11 @@
+# The release gate's facts for this repo; the script is the global unsafe release-gate
+min-lines      = 95
+workspace-wide = ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", ".cargo/", ".config/"]
+dependents     = "metadata"
+# the tests switch the unix-endpoint feature on (a shipped build has it off); with ureq-unix changed, microloop is tested too
+quick-args     = ["--no-tests=pass", "--features", "microloop/unix-endpoint"]
+full-args      = ["--features", "microloop/unix-endpoint"]
+
+# the tests are partitioned by name in .config/nextest.toml (docs/testing.md)
+inside-profile  = "inside"
+outside-profile = "outside"

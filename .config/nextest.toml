@@ -1,0 +1,16 @@
+# the release gate's profile: bound every test so a hang is named and killed, not awaited
+[profile.ci]
+slow-timeout   = { period = "30s", terminate-after = 4 }
+fail-fast      = false
+failure-output = "immediate-final"
+
+# The two profiles partition the tests by name (docs/testing.md): a test whose function
+# name starts `outside_` must run outside the sandbox (it needs a TCP listener the
+# sandbox denies); every other test runs inside the sandbox.
+[profile.inside]
+inherits       = "ci"
+default-filter = "not test(/(^|::)outside_[^:]*$/)"
+
+[profile.outside]
+inherits       = "ci"
+default-filter = "test(/(^|::)outside_[^:]*$/)"

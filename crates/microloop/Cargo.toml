@@ -1,0 +1,32 @@
+[package]
+name        = "microloop"
+description = "fx-microloop: MICA's micro core --- the agent loop against an LLM API provider, behind the core protocol"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+
+[[bin]]
+name = "fx-microloop"
+path = "src/main.rs"
+
+[features]
+# A model endpoint on a Unix socket (an `api-url` of `http+unix://...`) is a deliberate feature,
+# off in every shipped build: only the tests (the gate passes `--features microloop/unix-endpoint`) switch it on
+unix-endpoint = ["dep:ureq-unix"]
+
+[dependencies]
+microprotocol = { workspace = true }
+microprotocol-log = { workspace = true }
+microprotocol-util = { workspace = true }
+base64        = { workspace = true }
+serde_json    = { workspace = true }
+tracing       = { workspace = true }
+ureq          = { workspace = true }
+ureq-unix     = { workspace = true, optional = true }
+uuid          = { workspace = true }
+
+[dev-dependencies]
+microprotocol-sandbox = { workspace = true }
+microprotocol-testkit = { workspace = true }
+tempfile     = { workspace = true }

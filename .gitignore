@@ -1,0 +1,14 @@
+*.tmp
+/tmp/*
+__pycache__/
+/worktrees/
+.microspace/mail/
+.envrc
+
+**/*.agent/conversation/
+**/*.agent/shells.json*
+**/*.agent/stopped.json*
+**/*.agent/reminders.json*
+
+# agent packages stay on the Mac
+/agents/
